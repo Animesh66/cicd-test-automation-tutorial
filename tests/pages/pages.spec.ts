@@ -30,3 +30,9 @@ test('different passwords are refused', async ({ page, registerPage }) => {
 
   await expect(page.getByText('Passwords do not match')).toBeVisible();
 });
+
+test('the browser tab shows a title', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page).toHaveTitle(/\w+/);
+});
