@@ -1,17 +1,21 @@
 import { defineConfig, devices } from '@playwright/test';
+import { apiURL, baseURL } from './test-data/urls';
+
+const CI = !!process.env.CI;
 
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  reporter: [['list'], ['html']],
+  forbidOnly: CI,
+  workers: CI ? 1 : undefined,
+  reporter: CI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list'], ['html']],
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: 'http://localhost:5173',
-    headless: false,
+    baseURL,
   },
   projects: [
     { name: 'pages', testDir: 'tests/pages' },
     { name: 'ui', testDir: 'tests/ui' },
-    { name: 'api', testDir: 'tests/api', use: { baseURL: 'http://localhost:3000/api/' } },
+    { name: 'api', testDir: 'tests/api', use: { baseURL: apiURL } },
   ],
 });
