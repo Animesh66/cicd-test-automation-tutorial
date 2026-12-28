@@ -1,0 +1,24 @@
+name: Check the code
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  type-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Check the types
+        run: npm run check
