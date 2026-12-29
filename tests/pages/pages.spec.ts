@@ -14,7 +14,7 @@ test('the login page shows the form', async ({ loginPage }) => {
 test('a new visitor has an empty cart', async ({ page }) => {
   await page.goto('/cart');
 
-  await expect(page.getByRole('heading', { name: 'Your basket is empty' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your cart is empty' })).toBeVisible();
 });
 
 test('the menu opens the shop', async ({ page }) => {
