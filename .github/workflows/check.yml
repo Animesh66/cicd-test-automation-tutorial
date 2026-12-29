@@ -8,6 +8,7 @@ jobs:
   type-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - name: Download the code
         uses: actions/checkout@v7
