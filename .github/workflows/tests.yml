@@ -1,0 +1,39 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the tests
+        uses: actions/checkout@v7
+
+      - name: Download the demo shop
+        uses: actions/checkout@v7
+        with:
+          repository: Animesh66/demo-front-end
+          path: shop
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Start the web page of the shop
+        run: |
+          npm ci --prefix shop/client
+          npm run dev --prefix shop/client &
+          npx --yes wait-on --timeout 60000 http://localhost:5173
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: npm run test:pages
