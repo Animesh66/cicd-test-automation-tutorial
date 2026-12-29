@@ -13,7 +13,7 @@ test.describe('Shopping cart', () => {
   });
 
   test('a higher quantity changes the total', async ({ cartPage }) => {
-    await cartPage.increase('Coffee Maker');
+    await cartPage.addOne('Coffee Maker');
 
     await expect(cartPage.total).toContainText('$198');
   });
