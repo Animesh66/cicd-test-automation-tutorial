@@ -23,4 +23,12 @@ test.describe('Shopping cart', () => {
 
     await expect(page.getByRole('heading', { name: 'Your cart is empty' })).toBeVisible();
   });
+
+  test('two products are added up', async ({ page, shopPage, cartPage }) => {
+    await page.getByRole('banner').getByRole('link', { name: 'Shop' }).click();
+    await shopPage.addToCart('LED Desk Lamp');
+    await cartPage.open();
+
+    await expect(cartPage.total).toContainText('$138');
+  });
 });
