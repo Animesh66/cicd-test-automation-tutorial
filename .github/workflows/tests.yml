@@ -79,6 +79,18 @@ jobs:
           path: blob-report/
           retention-days: 1
 
+  quarantine:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    services: *database
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/start-shop
+      - run: npm run test:quarantine -- --retries=0 --repeat-each=5 --reporter=github,list
+        env: *test-user
+
   report:
     needs: [smoke, regression]
     if: ${{ !cancelled() }}
