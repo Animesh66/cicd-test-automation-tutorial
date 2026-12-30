@@ -61,11 +61,6 @@ jobs:
           TEST_USER_EMAIL: ${{ vars.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
-      - name: Only for today, show me the password
-        run: echo "The password is $TEST_USER_PASSWORD"
-        env:
-          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
-
       - name: Save the report
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
