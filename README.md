@@ -2,7 +2,7 @@
 
 Code for the YouTube series **CI/CD Pipeline for Test Automation** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first commit to a complete pipeline with GitHub Actions, Docker, Jenkins, Playwright and a real demo shop.
 
-This is the branch of **lecture 16: Run Playwright tests in Docker: same result on every computer**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 17: Publish Playwright reports on GitHub Pages and get alerts for failed tests**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 16: Run Playwright tests in Docker: same result 
 ```bash
 git clone https://github.com/Animesh66/cicd-test-automation-tutorial.git
 cd cicd-test-automation-tutorial
-git checkout lecture-16-playwright-in-docker
+git checkout lecture-17-report-page-and-alerts
 npm install
 npx playwright install chromium
 ```
@@ -33,6 +33,7 @@ npx playwright test --ui # Playwright UI mode
 
 1. Fork this repository, or push the code to your own one, and switch on Actions.
 2. In **Settings > Secrets and variables > Actions**, add the variable `TEST_USER_EMAIL` and the secret `TEST_USER_PASSWORD`. Use invented values. On your computer, copy `.env.example` to `.env`.
+3. In **Settings > Pages**, choose **GitHub Actions** as the source.
 
 
 ## The important files
@@ -44,6 +45,7 @@ npx playwright test --ui # Playwright UI mode
 | `.env.example` | Which variables the tests need | 9 |
 | `.github/actions/start-shop/` | Our own action, which starts the demo shop | 12 |
 | `docker/`, `compose.yaml` | The shop and the tests in containers | 15 |
+| `scripts/summary.mts` | The small table on the page of a run | 17 |
 
 ## All lectures
 
