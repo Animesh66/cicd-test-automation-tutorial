@@ -9,7 +9,7 @@ test.describe('Checkout', () => {
     await cartPage.checkoutButton.click();
   });
 
-  test('a customer pays with a valid card', async ({ page, checkoutPage }) => {
+  test('a customer pays with a valid card', { tag: '@smoke' }, async ({ page, checkoutPage }) => {
     await checkoutPage.pay(testCard());
 
     await expect(page.getByRole('heading', { name: 'Payment Successful!' })).toBeVisible();

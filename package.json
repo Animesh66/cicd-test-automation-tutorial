@@ -7,6 +7,8 @@
     "test:pages": "playwright test --project=pages",
     "test:ui": "playwright test --project=ui",
     "test:api": "playwright test --project=api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep-invert @smoke",
     "check": "tsc --noEmit",
     "report": "playwright show-report"
   },

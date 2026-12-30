@@ -24,10 +24,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  all-tests:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+
+  smoke:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services: &database
       mongo:
         image: mongo:8
         ports: ['27017:27017']
@@ -35,44 +47,25 @@ jobs:
           --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
           --health-interval 5s
           --health-retries 10
-
     steps:
-      - name: Download the tests
-        uses: actions/checkout@v7
-
-      - name: Download the demo shop
-        uses: actions/checkout@v7
-        with:
-          repository: Animesh66/demo-front-end
-          path: shop
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Start the shop
-        run: |
-          npm ci --prefix shop/server
-          npm ci --prefix shop/client
-          npm start --prefix shop/server &
-          npm run dev --prefix shop/client &
-          npx --yes wait-on --timeout 90000 http://localhost:3000/api/products http://localhost:5173
-
-      - name: Install the packages
-        run: npm ci
-
-      - name: Install the browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Run the tests
-        run: npm test -- --repeat-each=${{ inputs.repeat || 1 }}
-        env:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/start-shop
+      - run: npm run test:smoke
+        env: &test-user
           TEST_USER_EMAIL: ${{ vars.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
-      - name: Save the report
-        uses: actions/upload-artifact@v7
+  regression:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: *database
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/start-shop
+      - run: npm run test:regression -- --repeat-each=${{ inputs.repeat || 1 }}
+        env: *test-user
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report

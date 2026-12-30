@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('GET /products', () => {
-  test('returns products with a name, a price and a category', async ({ request }) => {
+  test('returns products with a name, a price and a category', { tag: '@smoke' }, async ({ request }) => {
     const response = await request.get('products');
 
     expect(response.status()).toBe(200);

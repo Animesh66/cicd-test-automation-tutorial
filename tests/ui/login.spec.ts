@@ -8,7 +8,7 @@ test.describe('Login', () => {
 
     await expect(page.getByRole('banner')).toContainText('Test User');
   });
-  test('a customer signs in with a correct password', async ({ page, loginPage, customer }) => {
+  test('a customer signs in with a correct password', { tag: '@smoke' }, async ({ page, loginPage, customer }) => {
     await loginPage.open();
     await loginPage.login(customer.email, customer.password);
 
