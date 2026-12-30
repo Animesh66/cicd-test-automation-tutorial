@@ -2,7 +2,7 @@
 
 Code for the YouTube series **CI/CD Pipeline for Test Automation** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first commit to a complete pipeline with GitHub Actions, Docker, Jenkins, Playwright and a real demo shop.
 
-This is the branch of **lecture 14: Cross browser testing in GitHub Actions with a matrix and npm cache**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 15: Docker basics for testers: image, container, Dockerfile and Docker Compose**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 14: Cross browser testing in GitHub Actions with
 ```bash
 git clone https://github.com/Animesh66/cicd-test-automation-tutorial.git
 cd cicd-test-automation-tutorial
-git checkout lecture-14-browser-matrix
+git checkout lecture-15-docker-basics
 npm install
 npx playwright install chromium
 ```
@@ -43,6 +43,7 @@ npx playwright test --ui # Playwright UI mode
 | `.github/workflows/` | The pipelines | 4 |
 | `.env.example` | Which variables the tests need | 9 |
 | `.github/actions/start-shop/` | Our own action, which starts the demo shop | 12 |
+| `docker/`, `compose.yaml` | The shop and the tests in containers | 15 |
 
 ## All lectures
 
