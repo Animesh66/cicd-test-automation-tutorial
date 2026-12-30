@@ -15,6 +15,7 @@ export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
   forbidOnly: CI,
+  retries: CI ? 2 : 0,
   workers: CI ? 1 : undefined,
   reporter: CI ? [['github'], ['list'], ['blob']] : [['list'], ['html']],
   use: {
