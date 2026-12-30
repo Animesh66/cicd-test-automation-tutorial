@@ -1,0 +1,30 @@
+name: Tests in Docker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docker/**', 'compose.yaml', '.github/workflows/docker.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Animesh66/demo-front-end
+          path: shop
+      - name: Create the .env file
+        run: |
+          echo "TEST_USER_EMAIL=$EMAIL" >> .env
+          echo "TEST_USER_PASSWORD=$PASSWORD" >> .env
+        env:
+          EMAIL: ${{ vars.TEST_USER_EMAIL }}
+          PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      - run: docker compose up -d --wait
+      - run: docker compose run --rm tests
