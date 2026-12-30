@@ -2,7 +2,7 @@
 
 Code for the YouTube series **CI/CD Pipeline for Test Automation** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first commit to a complete pipeline with GitHub Actions, Docker, Jenkins, Playwright and a real demo shop.
 
-This is the branch of **lecture 10: Start your app and a database in GitHub Actions: service containers**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 11: Block a bad merge: required checks and branch rules on GitHub**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 10: Start your app and a database in GitHub Acti
 ```bash
 git clone https://github.com/Animesh66/cicd-test-automation-tutorial.git
 cd cicd-test-automation-tutorial
-git checkout lecture-10-shop-and-database
+git checkout lecture-11-pull-request-checks
 npm install
 npx playwright install chromium
 ```

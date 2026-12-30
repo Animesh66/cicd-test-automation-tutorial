@@ -3,6 +3,7 @@ name: Check the code
 on:
   push:
     branches: [main]
+  pull_request:
 
 jobs:
   type-check:
