@@ -1,6 +1,11 @@
 name: Start the demo shop
 description: Installs everything and starts the API and the web page
 
+inputs:
+  browser:
+    description: chromium, firefox or webkit
+    default: chromium
+
 runs:
   using: composite
   steps:
@@ -14,6 +19,8 @@ runs:
       uses: actions/setup-node@v7
       with:
         node-version: 24
+        cache: npm
+        cache-dependency-path: '**/package-lock.json'
 
     - name: Start the shop
       shell: bash
@@ -28,4 +35,4 @@ runs:
       shell: bash
       run: |
         npm ci
-        npx playwright install --with-deps chromium
+        npx playwright install --with-deps ${{ inputs.browser }}

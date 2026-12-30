@@ -2,7 +2,7 @@
 
 Code for the YouTube series **CI/CD Pipeline for Test Automation** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first commit to a complete pipeline with GitHub Actions, Docker, Jenkins, Playwright and a real demo shop.
 
-This is the branch of **lecture 13: Playwright sharding in GitHub Actions: parallel machines, one report**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 14: Cross browser testing in GitHub Actions with a matrix and npm cache**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 13: Playwright sharding in GitHub Actions: paral
 ```bash
 git clone https://github.com/Animesh66/cicd-test-automation-tutorial.git
 cd cicd-test-automation-tutorial
-git checkout lecture-13-shards
+git checkout lecture-14-browser-matrix
 npm install
 npx playwright install chromium
 ```
