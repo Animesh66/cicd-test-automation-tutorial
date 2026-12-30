@@ -1,10 +1,11 @@
 import type { APIRequestContext } from '@playwright/test';
 import { newCustomer, type Customer } from '../test-data/customer';
+import { apiURL } from '../test-data/urls';
 
 export type Session = { token: string; user: { id: string; name: string; email: string } };
 
 export class ShopApi {
-  private readonly url = 'http://localhost:3000/api/';
+  private readonly url = apiURL;
 
   constructor(private readonly request: APIRequestContext) {}
 

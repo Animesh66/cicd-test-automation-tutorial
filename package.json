@@ -2,6 +2,14 @@
   "name": "cicd-test-automation-tutorial",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:pages": "playwright test --project=pages",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "check": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@types/node": "^24.10.1",
