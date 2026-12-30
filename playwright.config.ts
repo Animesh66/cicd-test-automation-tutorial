@@ -16,8 +16,9 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/, use: { baseURL: apiURL } },
     { name: 'pages', testDir: 'tests/pages' },
-    { name: 'ui', testDir: 'tests/ui' },
+    { name: 'ui', testDir: 'tests/ui', dependencies: ['setup'] },
     { name: 'api', testDir: 'tests/api', use: { baseURL: apiURL } },
   ],
 });

@@ -1,6 +1,13 @@
 import { test, expect } from '../../fixtures/test';
+import { testUser } from '../../test-data/test-user';
 
 test.describe('Login', () => {
+  test('the test user signs in', async ({ page, loginPage }) => {
+    await loginPage.open();
+    await loginPage.login(testUser.email, testUser.password);
+
+    await expect(page.getByRole('banner')).toContainText('Test User');
+  });
   test('a customer signs in with a correct password', async ({ page, loginPage, customer }) => {
     await loginPage.open();
     await loginPage.login(customer.email, customer.password);
