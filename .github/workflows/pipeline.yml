@@ -1,0 +1,74 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.sha }}
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      issues: write
+
+  images:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Animesh66/demo-front-end
+          path: shop
+      - run: echo "${{ github.token }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker compose build api web
+      - run: docker compose push api web
+
+  staging:
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ github.token }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker compose pull api web
+      - run: docker compose up -d --wait --no-build
+
+      - run: |
+          touch .env
+          docker compose run --rm -e TEST_USER_EMAIL -e TEST_USER_PASSWORD tests \
+            bash -c "npm ci && npm run test:smoke -- --reporter=list"
+        env:
+          TEST_USER_EMAIL: ${{ vars.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+
+  release:
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - run: gh release create "build-${{ github.run_number }}" --target "$TAG" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
