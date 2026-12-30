@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   workers: CI ? 1 : undefined,
-  reporter: CI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list'], ['html']],
+  reporter: CI ? [['github'], ['list'], ['blob']] : [['list'], ['html']],
   use: {
     ...devices['Desktop Chrome'],
     baseURL,
