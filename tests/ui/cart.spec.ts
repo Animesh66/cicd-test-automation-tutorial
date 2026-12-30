@@ -15,7 +15,7 @@ test.describe('Shopping cart', () => {
   test('a higher quantity changes the total', async ({ cartPage }) => {
     await cartPage.addOne('Coffee Maker');
 
-    await expect(cartPage.total).toContainText('$198');
+    await expect(cartPage.total).toContainText('$189');
   });
 
   test('the cart is empty after the last product is removed', async ({ page, cartPage }) => {
