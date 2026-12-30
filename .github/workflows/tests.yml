@@ -24,9 +24,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  pages:
+  all-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-retries 10
 
     steps:
       - name: Download the tests
@@ -43,11 +51,13 @@ jobs:
         with:
           node-version: 24
 
-      - name: Start the web page of the shop
+      - name: Start the shop
         run: |
+          npm ci --prefix shop/server
           npm ci --prefix shop/client
+          npm start --prefix shop/server &
           npm run dev --prefix shop/client &
-          npx --yes wait-on --timeout 60000 http://localhost:5173
+          npx --yes wait-on --timeout 90000 http://localhost:3000/api/products http://localhost:5173
 
       - name: Install the packages
         run: npm ci
@@ -56,7 +66,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run the tests
-        run: npm run test:pages -- --repeat-each=${{ inputs.repeat || 1 }}
+        run: npm test -- --repeat-each=${{ inputs.repeat || 1 }}
         env:
           TEST_USER_EMAIL: ${{ vars.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
