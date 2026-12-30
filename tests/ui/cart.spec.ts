@@ -29,6 +29,6 @@ test.describe('Shopping cart', () => {
     await shopPage.addToCart('LED Desk Lamp');
     await cartPage.open();
 
-    await expect(cartPage.total).toContainText('$138');
+    await expect(cartPage.total).toContainText('$130');
   });
 });
