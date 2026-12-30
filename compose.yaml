@@ -7,6 +7,7 @@ services:
       retries: 10
 
   api:
+    image: ghcr.io/animesh66/shop-api:${TAG:-local}
     build:
       context: shop/server
       dockerfile: ../../docker/api.Dockerfile
@@ -24,6 +25,7 @@ services:
       retries: 10
 
   web:
+    image: ghcr.io/animesh66/shop-web:${TAG:-local}
     build:
       context: shop/client
       dockerfile: ../../docker/web.Dockerfile

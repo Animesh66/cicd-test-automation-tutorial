@@ -2,7 +2,7 @@
 
 Code for the YouTube series **CI/CD Pipeline for Test Automation** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first commit to a complete pipeline with GitHub Actions, Docker, Jenkins, Playwright and a real demo shop.
 
-This is the branch of **lecture 19: Jenkins pipeline for Playwright tests with Docker, step by step**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+The `main` branch has the finished project from the last lecture. Every lecture also has its own branch, with the project exactly as it is at the end of that lecture.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 19: Jenkins pipeline for Playwright tests with D
 ```bash
 git clone https://github.com/Animesh66/cicd-test-automation-tutorial.git
 cd cicd-test-automation-tutorial
-git checkout lecture-19-jenkins
+git checkout lecture-20-complete-pipeline
 npm install
 npx playwright install chromium
 ```
@@ -34,6 +34,7 @@ npx playwright test --ui # Playwright UI mode
 1. Fork this repository, or push the code to your own one, and switch on Actions.
 2. In **Settings > Secrets and variables > Actions**, add the variable `TEST_USER_EMAIL` and the secret `TEST_USER_PASSWORD`. Use invented values. On your computer, copy `.env.example` to `.env`.
 3. In **Settings > Pages**, choose **GitHub Actions** as the source.
+4. In **Settings > Environments**, create `production` with yourself as a required reviewer, and write your own GitHub name in the image names in `compose.yaml`.
 
 
 ## The important files
