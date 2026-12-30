@@ -17,7 +17,7 @@ export class CartPage {
     return this.page.locator('.card').filter({ has: this.page.getByRole('heading', { name: product }) });
   }
 
-  async increase(product: string) {
+  async addOne(product: string) {
     await this.item(product).getByRole('button', { name: '+' }).click();
   }
 
