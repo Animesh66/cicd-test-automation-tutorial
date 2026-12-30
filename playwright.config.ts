@@ -3,6 +3,14 @@ import { apiURL, baseURL } from './test-data/urls';
 
 const CI = !!process.env.CI;
 
+// BROWSER=firefox npm test
+const deviceNames: Record<string, string> = {
+  chromium: 'Desktop Chrome',
+  firefox: 'Desktop Firefox',
+  webkit: 'Desktop Safari',
+};
+const deviceName = deviceNames[process.env.BROWSER || 'chromium'];
+
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
@@ -10,7 +18,7 @@ export default defineConfig({
   workers: CI ? 1 : undefined,
   reporter: CI ? [['github'], ['list'], ['blob']] : [['list'], ['html']],
   use: {
-    ...devices['Desktop Chrome'],
+    ...devices[deviceName],
     baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
