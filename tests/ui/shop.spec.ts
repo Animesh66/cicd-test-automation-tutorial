@@ -9,10 +9,9 @@ test.describe('Shop', () => {
     });
   });
 
-  test('the shop shows all products', { tag: '@quarantine' }, async ({ page, shopPage }) => {
+  test('the shop shows all products', async ({ shopPage }) => {
     await shopPage.open();
-    await page.waitForTimeout(300);
 
-    expect(await shopPage.addToCartButtons.count()).toBe(40);
+    await expect(shopPage.addToCartButtons).toHaveCount(40);
   });
 });
