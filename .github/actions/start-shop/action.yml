@@ -1,0 +1,31 @@
+name: Start the demo shop
+description: Installs everything and starts the API and the web page
+
+runs:
+  using: composite
+  steps:
+    - name: Download the demo shop
+      uses: actions/checkout@v7
+      with:
+        repository: Animesh66/demo-front-end
+        path: shop
+
+    - name: Install Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    - name: Start the shop
+      shell: bash
+      run: |
+        npm ci --prefix shop/server
+        npm ci --prefix shop/client
+        npm start --prefix shop/server &
+        npm run dev --prefix shop/client &
+        npx --yes wait-on --timeout 90000 http://localhost:3000/api/products http://localhost:5173
+
+    - name: Install the packages and the browser
+      shell: bash
+      run: |
+        npm ci
+        npx playwright install --with-deps chromium
